@@ -137,7 +137,7 @@
       "source": "nutlope/hallmark",
       "sourceType": "github",
       "skillPath": "skills/hallmark/SKILL.md",
-      "computedHash": "579f86b27cdd7eb972107f7aecedd537f472891c5fd7c7c821bea15f64e0fe86"
+      "computedHash": "dec973b9dc9f6508eaf17447b41a1185d2a0d0fc7d6fe6ecdc7f5f75293bd107"
     },
     "handoff": {
       "source": "mattpocock/skills",
@@ -148,8 +148,8 @@
     "impeccable": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
-      "skillPath": "skill/SKILL.md",
-      "computedHash": "34e59a34b9705187e87039faa5d9585aebe0056ef657f761b905afef276a3362"
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "98b89c1e62c446295fbae1409152b8eb7583f846a3a5650d9330492dfcdf8944"
     },
     "implement": {
       "source": "mattpocock/skills",
