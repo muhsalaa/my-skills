@@ -9,6 +9,8 @@ Turn any technical concept, system, paper, or book into a progressive deck of se
 
 All HTML, CSS (Dose Daylight standard), and JSON/Markdown templates live in [TEMPLATES.md](TEMPLATES.md). Read [TEMPLATES.md](TEMPLATES.md) before writing or updating any files under `decks/`.
 
+Every word the reader sees follows [READABILITY-RULES.md](READABILITY-RULES.md): plain language with a measured Flesch target. Keep the precise term, cut the syntax cost. Read it before you write card prose.
+
 ## Workspace Layout
 
 ```text
@@ -70,11 +72,13 @@ Generate this deck, or adjust any cards?
 Once confirmed, read [TEMPLATES.md](TEMPLATES.md) and write:
 1. `decks/<topic-slug>/index.html` — Dose Daylight card deck (`6–20` cards).
    - **Card rules**: max `70–110` words of prose per card, progressive step-by-step buildup, 1 core takeaway box, 1 live Pele.run Mermaid diagram (`data-mermaid="..."`), and specific clickable citations in the footer.
+   - **Card voice**: [READABILITY-RULES.md](READABILITY-RULES.md). Flesch 55–70 per card, 28-word sentence ceiling, subject and verb early, one idea per sentence, one term per concept, no `e.g.` / `i.e.` / `etc.`
    - **Diagram layout**: use split `.ds-grid` for vertical/compact diagrams (`flowchart TB`, `sequenceDiagram`, `stateDiagram-v2`, `classDiagram`) and `.ds-grid.is-stacked` for wide horizontal pipelines (`flowchart LR`, multi-stage architecture).
    - **Final card**: synthesizes the full mental model diagram and includes 2–3 click-to-reveal self-check questions (`<details class="ds-quiz">`).
 2. `decks/<topic-slug>/notes.md` — clean agent-readable mirror of every card's claim, Mermaid source, and citations, plus an empty `## Discussion Log` section.
 3. Update `decks/index.json` and regenerate `decks/index.html`.
-4. Open `decks/<topic-slug>/index.html` in the user's browser (`xdg-open decks/<topic-slug>/index.html >/dev/null 2>&1 &` on Linux, `open` on macOS).
+4. Run `python3 scripts/check-readability.py decks/<slug>/index.html`. Fix every card below Flesch 50 and every sentence over 28 words, then report the summary line.
+5. Open `decks/<topic-slug>/index.html` in the user's browser (`xdg-open decks/<topic-slug>/index.html >/dev/null 2>&1 &` on Linux, `open` on macOS).
 
 ---
 
@@ -84,6 +88,6 @@ Once confirmed, read [TEMPLATES.md](TEMPLATES.md) and write:
    - **If not found** (or `decks/index.json` is missing): state that no deck exists for that topic and offer to create a new deck now (entering Mode 1).
 2. Read `decks/<topic-slug>/notes.md` first (fast, low-token mirror of all cards and diagrams). Read `decks/<topic-slug>/index.html` only if editing cards.
 3. Open `decks/<topic-slug>/index.html` in the browser (`xdg-open` / `open`) so the user can view the cards while discussing.
-4. Answer questions by referencing specific card numbers (`Card 04`). When the discussion surfaces a new insight or the user asks to expand the deck:
+4. Answer questions by referencing specific card numbers (`Card 04`). Write the answer in plain language. When the discussion surfaces a new insight or the user asks to expand the deck:
    - Append the Q&A summary to `## Discussion Log` in `decks/<topic-slug>/notes.md`.
    - If requested, insert or append new cards to `decks/<topic-slug>/index.html`, sync `notes.md` and `decks/index.json`, and tell the user to refresh the browser tab.
